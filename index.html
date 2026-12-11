@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#172036" />
+    <meta
+      name="description"
+      content="빠르게 번지고 사라지는 유행을 직접 체험하는 인터랙티브 시뮬레이션"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Dodum&family=Jua&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>유행 체험하기</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/script.js" defer></script>
+  </head>
+
+  <body>
+    <main class="game" id="game">
+      <section
+        class="screen intro-screen"
+        id="intro-screen"
+        aria-labelledby="game-title"
+      >
+        <div class="scene-background" aria-hidden="true"></div>
+        <div class="scene-shade" aria-hidden="true"></div>
+
+        <div class="intro-content">
+          <h1 class="game-title" id="game-title">
+            <img class="game-title-art" src="images/title.png" alt="유행 체험하기 — 유행은 얼마나 오래 갈까?" />
+            <span class="title-sparkles" aria-hidden="true">
+              <img src="images/sparkle-particle.svg" alt="" />
+              <img src="images/sparkle-particle.svg" alt="" />
+              <img src="images/sparkle-particle.svg" alt="" />
+              <img src="images/sparkle-particle.svg" alt="" />
+              <img src="images/sparkle-particle.svg" alt="" />
+              <img src="images/sparkle-particle.svg" alt="" />
+            </span>
+          </h1>
+
+          <button class="pixel-button start-button" id="start-button" type="button">
+            <span>시작</span>
+          </button>
+        </div>
+      </section>
+
+      <section
+        class="screen character-screen"
+        id="character-screen"
+        aria-labelledby="character-title"
+        hidden
+      >
+        <div class="scene-background" aria-hidden="true"></div>
+        <div class="scene-shade" aria-hidden="true"></div>
+
+        <div class="character-content">
+          <p class="eyebrow">CHARACTER SELECT</p>
+          <h2 id="character-title">누구로 체험할까요?</h2>
+          <p class="character-copy">
+            유행을 따라 걷게 될 캐릭터를 골라주세요.
+          </p>
+
+          <div class="character-options" role="group" aria-label="캐릭터 선택">
+            <button
+              class="character-card"
+              type="button"
+              data-character="체리"
+              aria-pressed="false"
+            >
+              <span class="character-icon" aria-hidden="true">
+                <img src="images/character/character-w-f.png" alt="" />
+              </span>
+              <span class="character-name">체리</span>
+              <span class="character-caption">트민녀가 목표!</span>
+            </button>
+
+            <button
+              class="character-card"
+              type="button"
+              data-character="베리"
+              aria-pressed="false"
+            >
+              <span class="character-icon" aria-hidden="true">
+                <img src="images/character/character-m-f.png" alt="" />
+              </span>
+              <span class="character-name">베리</span>
+              <span class="character-caption">촉이 온다..다음 유행은 저거다!</span>
+            </button>
+
+            <button
+              class="character-card"
+              type="button"
+              data-character="포도"
+              aria-pressed="false"
+            >
+              <span class="character-icon" aria-hidden="true">
+                <img src="images/character/character-a-f.png" alt="" />
+              </span>
+              <span class="character-name">포도</span>
+              <span class="character-caption">
+                여기가 유행에 민감하다는 행성인가?
+              </span>
+            </button>
+          </div>
+
+          <div class="character-actions">
+            <button class="text-button" id="back-button" type="button">
+              ← 처음으로
+            </button>
+
+            <button
+              class="pixel-button confirm-button"
+              id="confirm-button"
+              type="button"
+              disabled
+            >
+              <span>선택 완료</span>
+              <span class="button-arrow" aria-hidden="true">▶</span>
+            </button>
+          </div>
+
+          <p class="selection-note" id="selection-note" aria-live="polite">
+            캐릭터를 선택하고 선택 완료를 눌러주세요.
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="screen simulation-screen"
+        id="simulation-screen"
+        aria-label="유행 시뮬레이션"
+        hidden
+      >
+        <div
+          class="simulation-background"
+          id="simulation-background"
+        >
+          <div class="cloud-layer" id="cloud-layer" aria-hidden="true">
+            <span class="cloud cloud-a" data-cloud-speed="0.06"></span>
+            <span class="cloud cloud-b" data-cloud-speed="0.045"></span>
+            <span class="cloud cloud-c" data-cloud-speed="0.07"></span>
+            <span class="cloud cloud-d" data-cloud-speed="0.05"></span>
+          </div>
+
+          <div
+            class="parallax-layer city-layer"
+            data-depth="0.18"
+            aria-hidden="true"
+          ></div>
+          <div
+            class="parallax-layer forest-layer"
+            data-depth="0.45"
+            aria-hidden="true"
+          ></div>
+          <div
+            class="parallax-layer sidewalk-layer"
+            data-depth="1"
+            aria-hidden="true"
+          ></div>
+
+          <div
+            class="shop-world"
+            id="shop-world"
+            role="group"
+            aria-label="유행 순서대로 이어진 거리의 가게"
+          ></div>
+        </div>
+
+        <canvas
+          class="pixel-transition-canvas"
+          id="pixel-transition-canvas"
+          aria-hidden="true"
+        ></canvas>
+
+        <img
+          class="simulation-character"
+          id="simulation-character"
+          alt="선택한 캐릭터"
+        />
+
+        <div class="simulation-hud">
+          <p class="scene-label" id="scene-label">2014</p>
+          <p class="walk-hint shop-instruction" id="shop-instruction">
+            원하는 가게를 클릭하세요!
+          </p>
+          <p class="walk-hint">
+            ← → 방향키 또는 스크롤로 이동
+          </p>
+        </div>
+
+        <div class="walk-controls" role="group" aria-label="이동 조작">
+          <button
+            type="button"
+            data-direction="left"
+            aria-label="왼쪽으로 이동"
+          >
+            ◀
+          </button>
+          <button
+            type="button"
+            data-direction="right"
+            aria-label="오른쪽으로 이동"
+          >
+            ▶
+          </button>
+        </div>
+
+        <section
+          class="choice-overlay"
+          id="choice-overlay"
+          hidden
+        >
+          <div
+            class="choice-panel"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="choice-question"
+          >
+            <p class="choice-eyebrow">
+              <span id="choice-store-name">달밤24</span>
+            </p>
+
+            <div class="choice-copy">
+              <h2 id="choice-question" tabindex="-1">
+                SNS에서 본 허니버터칩을 판매하고 있다!<br />
+                지금 구매할까?
+              </h2>
+
+              <div class="choice-actions">
+                <button
+                  class="choice-button choice-buy"
+                  id="buy-button"
+                  type="button"
+                >
+                  <span>지금 살래!</span>
+                </button>
+
+                <button
+                  class="choice-button choice-skip"
+                  id="skip-button"
+                  type="button"
+                >
+                  <span>흠… 나중에 사지 뭐</span>
+                </button>
+                <button
+                  class="choice-button choice-buy"
+                  id="choice-button-three"
+                  type="button"
+                  hidden
+                >
+                  <span></span>
+                </button>
+                <button
+                  class="choice-button choice-skip"
+                  id="choice-button-four"
+                  type="button"
+                  hidden
+                >
+                  <span></span>
+                </button>
+              </div>
+
+              <div class="choice-timer-row" id="choice-timer-row">
+                <div
+                  class="choice-timer"
+                  role="progressbar"
+                  aria-label="선택 가능 시간"
+                  aria-valuemin="0"
+                  aria-valuemax="17"
+                >
+                  <span class="timer-bar" id="timer-bar"></span>
+                </div>
+
+                <p class="timer-caption">
+                  <strong id="timer-seconds">17.0</strong><span>초</span>
+                </p>
+              </div>
+            </div>
+
+            <img
+              class="choice-item"
+              src="images/item/hpc-package.png"
+              alt="허니버터칩 과자 봉지"
+            />
+          </div>
+        </section>
+
+        <p class="choice-result" id="choice-result" role="status" aria-live="polite" hidden></p>
+        <button
+  class="simulation-info-button"
+  id="simulation-info-button"
+  type="button"
+  aria-label="시뮬레이션을 끝내고 정보 화면으로 이동"
+>
+  정보 화면 바로 보기 <span aria-hidden="true">→</span>
+</button>
+
+        <section
+          class="end-transition"
+          id="end-transition"
+          aria-labelledby="end-transition-title"
+          hidden
+        >
+          <div class="end-transition-card">
+            <p class="insight-eyebrow">SIMULATION COMPLETE</p>
+            <h2 id="end-transition-title">이 거리에는 무엇이 남았을까요?</h2>
+            <button
+              class="end-question"
+              id="end-question"
+              type="button"
+              aria-label="물음표를 눌러 정보 화면 시작"
+            >
+              ?
+            </button>
+            <p class="end-transition-hint">아래로 스크롤하거나 물음표를 눌러 정보 장면으로 이동하세요.</p>
+          </div>
+          <span class="end-transition-thread" aria-hidden="true"></span>
+        </section>
+      </section>
+
+      <section
+        class="insight-screen"
+        id="insight-screen"
+        aria-label="유행의 거리 정보 화면"
+        hidden
+      >
+        <header class="insight-topbar">
+          <p class="insight-brand">유행의 거리 · 돌아보기</p>
+          <p class="insight-current" id="insight-current" aria-live="polite">
+            유행이 시작된 시점부터 지금까지의 유행을 살펴보세요.
+          </p>
+          <div class="insight-progress-wrap">
+            <span id="insight-progress-label">01 / 07</span>
+            <progress
+              class="insight-progress"
+              id="insight-progress"
+              max="7"
+              value="1"
+              aria-label="정보 화면 진행"
+            ></progress>
+          </div>
+        </header>
+
+        <div
+          class="insight-track"
+          id="insight-track"
+          tabindex="0"
+          role="region"
+          aria-label="오른쪽으로 이어지는 정보 화면"
+        ></div>
+      </section>
+    </main>
+  </body>
+</html>
